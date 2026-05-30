@@ -1,0 +1,87 @@
+@model UserDetailsViewModel
+@{
+    ViewData["Title"] = "User Details";
+}
+
+<div class="mb-4">
+    <a href="/Admin/Users" class="text-decoration-none" style="color: #737373; font-size: 14px;">
+        <i class="bi bi-arrow-left me-1"></i> Back to Users
+    </a>
+    <h2 style="font-size: 24px; font-weight: 700; color: #171717; margin-top: 8px;">@Model.FullName</h2>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-body text-center p-4">
+                <div class="profile-picture-placeholder mx-auto mb-3" style="width: 80px; height: 80px; border-radius: 50%; background: #171717; display: flex; align-items: center; justify-content: center;">
+                    <span style="color: white; font-size: 28px; font-weight: 700;">@Model.FullName?.Substring(0, 1).ToUpper()</span>
+                </div>
+                <h5 class="fw-bold">@Model.FullName</h5>
+                <p class="text-muted small">@Model.Email</p>
+                <span class="badge-role">@Model.Role</span>
+                <span class="badge ms-1 @(Model.IsActive ? "badge-success" : "badge-danger")">
+                    @(Model.IsActive ? "Active" : "Inactive")
+                </span>
+                <hr>
+                <div class="row g-2">
+                    <div class="col-4"><strong>@Model.TotalBorrows</strong><br><small class="text-muted">Borrows</small></div>
+                    <div class="col-4"><strong>@Model.ActiveBorrows</strong><br><small class="text-muted">Active</small></div>
+                    <div class="col-4"><strong>@Model.OverdueBorrows</strong><br><small class="text-muted">Overdue</small></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Recent Borrowing History</h5>
+            </div>
+            <div class="card-body p-0">
+                @if (Model.RecentBorrows.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Book</th>
+                                    <th>Borrowed</th>
+                                    <th>Due</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var record in Model.RecentBorrows)
+                                {
+                                    <tr>
+                                        <td>@record.Book?.Title</td>
+                                        <td>@record.BorrowDate.ToString("MMM dd")</td>
+                                        <td>@record.DueDate.ToString("MMM dd")</td>
+                                        <td>
+                                            @if (record.ReturnDate != null)
+                                            {
+                                                <span class="badge badge-success">Returned</span>
+                                            }
+                                            else if (record.DueDate < DateTime.UtcNow)
+                                            {
+                                                <span class="badge badge-danger">Overdue</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge badge-warning">Borrowed</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center p-4 text-muted">No borrowing history.</div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

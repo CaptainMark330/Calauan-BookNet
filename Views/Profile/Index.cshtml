@@ -1,0 +1,206 @@
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle me-2"></i>@TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-circle me-2"></i>@TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<!-- Page Header -->
+<div class="page-header mb-4">
+    <h2>My Profile</h2>
+    <p class="text-muted">Manage your account information and settings</p>
+</div>
+
+<div class="row g-4">
+    <!-- Left Column -->
+    <div class="col-lg-4">
+        <!-- Profile Card -->
+        <div class="card profile-card">
+            <div class="card-body text-center p-4">
+                
+                <!-- Profile Picture -->
+                <div class="profile-picture-wrapper">
+                    @if (!string.IsNullOrEmpty(Model.ProfilePicture))
+                    {
+                        <img src="@Model.ProfilePicture" alt="Profile" class="profile-picture-img" />
+                    }
+                    else
+                    {
+                        <div class="profile-picture-placeholder">
+                            <span class="profile-initials">
+                                @(Model.FirstName?.Substring(0, 1).ToUpper())@(Model.LastName?.Substring(0, 1).ToUpper())
+                            </span>
+                        </div>
+                    }
+
+                    <form asp-action="UploadPicture" asp-controller="Profile" method="post" 
+                          enctype="multipart/form-data" id="uploadForm" class="d-none">
+                        @Html.AntiForgeryToken()
+                        <input type="file" id="profilePictureInput" name="profilePicture" 
+                               accept="image/*" onchange="this.form.submit();" />
+                    </form>
+
+                    <label for="profilePictureInput" class="profile-upload-btn" title="Change Photo">
+                        <i class="bi bi-camera"></i>
+                    </label>
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.ProfilePicture))
+                {
+                    <form asp-action="RemovePicture" asp-controller="Profile" method="post" class="mt-2">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn-remove-photo">
+                            <i class="bi bi-trash me-1"></i>Remove Photo
+                        </button>
+                    </form>
+                }
+
+                <!-- User Info -->
+                <h4 class="profile-name">@Model.FirstName @Model.LastName</h4>
+                <p class="profile-email">@Model.Email</p>
+                <span class="badge-role">@(User.IsInRole("Admin") ? "Administrator" : "Member")</span>
+
+                <hr class="my-3">
+
+                <!-- Stats -->
+                <div class="row g-2">
+                    <div class="col-6">
+                        <div class="mini-stat">
+                            <div class="mini-stat-value">@Model.TotalBorrowed</div>
+                            <div class="mini-stat-label">Total Borrowed</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="mini-stat">
+                            <div class="mini-stat-value">@Model.CurrentlyBorrowed</div>
+                            <div class="mini-stat-label">Currently Borrowed</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="card mt-3">
+            <div class="card-body p-3">
+                <h6 class="quick-links-title">Quick Links</h6>
+                <div class="d-grid gap-2">
+                    <a href="/Profile/Edit" class="quick-link-item">
+                        <i class="bi bi-pencil"></i>Edit Profile
+                    </a>
+                    <a href="/Profile/ChangePassword" class="quick-link-item">
+                        <i class="bi bi-lock"></i>Change Password
+                    </a>
+                    <a href="/Profile/BorrowingHistory" class="quick-link-item">
+                        <i class="bi bi-clock-history"></i>Borrowing History
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column -->
+    <div class="col-lg-8">
+        <!-- Profile Information -->
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Profile Information</h5>
+                <a href="/Profile/Edit" class="btn btn-sm btn-outline-dark d-none d-md-inline-block">
+                    <i class="bi bi-pencil me-1"></i>Edit
+                </a>
+            </div>
+            <div class="card-body p-4">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label class="info-label">First Name</label>
+                        <p class="info-value">@Model.FirstName</p>
+                    </div>
+                    <div class="info-item">
+                        <label class="info-label">Last Name</label>
+                        <p class="info-value">@Model.LastName</p>
+                    </div>
+                    <div class="info-item">
+                        <label class="info-label">Email Address</label>
+                        <p class="info-value">@Model.Email</p>
+                    </div>
+                    <div class="info-item">
+                        <label class="info-label">Phone Number</label>
+                        <p class="info-value">@(Model.PhoneNumber ?? "Not set")</p>
+                    </div>
+                    <div class="info-item">
+                        <label class="info-label">Address</label>
+                        <p class="info-value">@(Model.Address ?? "Not set")</p>
+                    </div>
+                    <div class="info-item">
+                        <label class="info-label">Member Since</label>
+                        <p class="info-value">@Model.DateRegistered.ToString("MMMM dd, yyyy")</p>
+                    </div>
+                    <div class="info-item">
+                        <label class="info-label">Account Role</label>
+                        <p class="info-value">
+                            <span class="badge-role">@(User.IsInRole("Admin") ? "Administrator" : "Member")</span>
+                        </p>
+                    </div>
+                    <div class="info-item">
+                        <label class="info-label">Account Status</label>
+                        <p class="info-value">
+                            <span class="badge badge-success">
+                                <i class="bi bi-check-circle me-1"></i>Active
+                            </span>
+                        </p>
+                    </div>
+                </div>
+                <!-- Mobile Edit Button -->
+                <a href="/Profile/Edit" class="btn btn-outline-dark w-100 mt-3 d-md-none">
+                    <i class="bi bi-pencil me-2"></i>Edit Profile
+                </a>
+            </div>
+        </div>
+
+        <!-- Activity Summary -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0">Activity Summary</h5>
+            </div>
+            <div class="card-body p-4">
+                <div class="activity-grid">
+                    <div class="activity-item">
+                        <div class="activity-icon bg-blue-light">
+                            <i class="bi bi-book text-blue"></i>
+                        </div>
+                        <div class="activity-value">@Model.TotalBorrowed</div>
+                        <div class="activity-label">Total Books Borrowed</div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon bg-green-light">
+                            <i class="bi bi-bookmark-check text-green"></i>
+                        </div>
+                        <div class="activity-value">@Model.CurrentlyBorrowed</div>
+                        <div class="activity-label">Currently Borrowed</div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon bg-yellow-light">
+                            <i class="bi bi-calendar-check text-yellow"></i>
+                        </div>
+                        <div class="activity-value">@(Model.TotalBorrowed - Model.CurrentlyBorrowed)</div>
+                        <div class="activity-label">Books Returned</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

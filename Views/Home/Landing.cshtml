@@ -1,0 +1,474 @@
+﻿@{
+    ViewData["Title"] = "Modern Library Management System";
+    Layout = "_Layout";
+}
+
+<!-- Hero Section -->
+<section class="hero-section" id="home">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-up">
+                <div class="hero-badge">
+                    <i class="bi bi-stars"></i>
+                    Modern Library System
+                </div>
+                <h1 class="hero-title">
+                    Your Digital<br>Library Awaits
+                </h1>
+                <p class="hero-subtitle">
+                    Discover, borrow, and manage books seamlessly with Calauan's modern library management platform.
+                </p>
+                <div class="hero-buttons">
+                    <a href="/Account/Register" class="btn btn-dark btn-lg">
+                        <i class="bi bi-person-plus me-2"></i>Get Started Free
+                    </a>
+                    <a href="#features" class="btn btn-outline-dark btn-lg">
+                        <i class="bi bi-arrow-down me-2"></i>Learn More
+                    </a>
+                </div>
+                <div class="hero-features">
+                    <div class="hero-feature-item">
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>Free Registration</span>
+                    </div>
+                    <div class="hero-feature-item">
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>14-Day Borrowing</span>
+                    </div>
+                    <div class="hero-feature-item">
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>24/7 Access</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="hero-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=600&h=400&fit=crop" 
+                         alt="Library Books" 
+                         class="hero-image">
+                    <div class="hero-stats-card">
+                        <div class="hero-stat">
+                            <div class="hero-stat-value">@ViewBag.TotalBooks+</div>
+                            <div class="hero-stat-label">Books</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-value">@ViewBag.ActiveUsers+</div>
+                            <div class="hero-stat-label">Readers</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-value">@ViewBag.Categories</div>
+                            <div class="hero-stat-label">Categories</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="100">
+                <div class="stat-box">
+                    <div class="stat-icon">
+                        <i class="bi bi-book"></i>
+                    </div>
+                    <div class="stat-value">@ViewBag.TotalBooks+</div>
+                    <div class="stat-label">Total Books</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat-box">
+                    <div class="stat-icon">
+                        <i class="bi bi-people"></i>
+                    </div>
+                    <div class="stat-value">@ViewBag.ActiveUsers+</div>
+                    <div class="stat-label">Active Readers</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="300">
+                <div class="stat-box">
+                    <div class="stat-icon">
+                        <i class="bi bi-folder"></i>
+                    </div>
+                    <div class="stat-value">@ViewBag.Categories</div>
+                    <div class="stat-label">Categories</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="400">
+                <div class="stat-box">
+                    <div class="stat-icon">
+                        <i class="bi bi-arrow-repeat"></i>
+                    </div>
+                    <div class="stat-value">@ViewBag.BooksBorrowed</div>
+                    <div class="stat-label">Active Borrows</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section" id="features">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <div class="section-badge">Features</div>
+            <h2 class="section-title">Why Choose BookNet?</h2>
+            <p class="section-subtitle">Everything you need for modern library management in one platform.</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-card">
+                    <div class="feature-icon-box">
+                        <i class="bi bi-lightning-charge"></i>
+                    </div>
+                    <h3 class="feature-title">Fast & Efficient</h3>
+                    <p class="feature-description">
+                        Quick book search, instant borrowing, and seamless returns with our modern digital system.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-card">
+                    <div class="feature-icon-box">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+                    <h3 class="feature-title">Secure & Reliable</h3>
+                    <p class="feature-description">
+                        Enterprise-grade security protecting your data with guaranteed 24/7 system availability.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-card">
+                    <div class="feature-icon-box">
+                        <i class="bi bi-phone"></i>
+                    </div>
+                    <h3 class="feature-title">Mobile Friendly</h3>
+                    <p class="feature-description">
+                        Access your library from any device with our fully responsive and adaptive design.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Books Carousel Section -->
+<section class="books-section" id="books">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <div class="section-badge">Collection</div>
+            <h2 class="section-title">Featured Books</h2>
+            <p class="section-subtitle">Discover our most popular titles available for borrowing.</p>
+        </div>
+        
+        @if (ViewBag.FeaturedBooks != null && ((List<Book>)ViewBag.FeaturedBooks).Count > 0)
+        {
+            var books = (List<Book>)ViewBag.FeaturedBooks;
+            var totalSlides = (int)Math.Ceiling(books.Count / 4.0);
+            
+            <div id="bookCarousel" class="carousel slide" data-bs-ride="carousel" data-aos="fade-up">
+                <div class="carousel-inner">
+                    @for (int i = 0; i < totalSlides; i++)
+                    {
+                        <div class="carousel-item @(i == 0 ? "active" : "")">
+                            <div class="row g-4">
+                                @for (int j = i * 4; j < (i + 1) * 4 && j < books.Count; j++)
+                                {
+                                    <div class="col-md-3">
+                                        <div class="book-card">
+                                            <div class="book-cover">
+                                                @if (!string.IsNullOrEmpty(books[j].CoverImageUrl))
+                                                {
+                                                    <img src="@books[j].CoverImageUrl" alt="@books[j].Title">
+                                                }
+                                                else
+                                                {
+                                                    <div class="book-cover-placeholder">
+                                                        <i class="bi bi-book"></i>
+                                                        <span>No Cover</span>
+                                                    </div>
+                                                }
+                                            </div>
+                                            <div class="book-info">
+                                                <h4 class="book-title">@books[j].Title</h4>
+                                                <p class="book-author">by @books[j].Author</p>
+                                                <div class="book-meta">
+                                                    <span class="badge-category">@books[j].Category?.Name</span>
+                                                    @if (books[j].IsAvailable)
+                                                    {
+                                                        <span class="badge-available">Available</span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="badge-unavailable">Unavailable</span>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+                
+                @if (totalSlides > 1)
+                {
+                    <button class="carousel-control-prev" type="button" data-bs-target="#bookCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#bookCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5" data-aos="fade-up">
+                <div style="width: 80px; height: 80px; background: #f5f5f5; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                    <i class="bi bi-book" style="font-size: 32px; color: #a3a3a3;"></i>
+                </div>
+                <h5 style="color: #525252; margin-bottom: 8px;">No Books Available</h5>
+                <p style="color: #a3a3a3;">Check back soon for new additions to our library.</p>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="about-section" id="about">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6" data-aos="fade-right">
+                <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=600&h=450&fit=crop" 
+                     alt="About Calauan BookNet" 
+                     class="about-image">
+            </div>
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="section-badge">About Us</div>
+                <h2 class="section-title text-start mb-4" style="font-size: 36px;">
+                    Empowering Calauan's Reading Community
+                </h2>
+                <p style="font-size: 16px; color: #737373; margin-bottom: 20px; line-height: 1.7;">
+                    Calauan BookNet is a modern library management system designed to make 
+                    reading accessible to everyone in our community. We believe in the power 
+                    of knowledge and the joy of reading.
+                </p>
+                <ul class="about-list">
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Digital Catalog Access
+                    </li>
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Easy Online Borrowing
+                    </li>
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Community Events
+                    </li>
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Reading Programs
+                    </li>
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Free Membership
+                    </li>
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        24/7 Access
+                    </li>
+                </ul>
+                <a href="/Home/About" class="btn btn-dark px-4 py-2">
+                    Learn More <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Blog Section -->
+<section class="blog-section" id="blog">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <div class="section-badge">Blog</div>
+            <h2 class="section-title">Latest Articles</h2>
+            <p class="section-subtitle">Tips, news, and stories from our library community.</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&h=250&fit=crop" 
+                             alt="Reading Tips">
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-badge">Reading Tips</span>
+                        <h4 class="blog-title">10 Ways to Build a Daily Reading Habit</h4>
+                        <p class="blog-excerpt">Discover practical strategies to make reading a consistent part of your daily routine.</p>
+                        <a href="/Home/Blogs" class="blog-link">
+                            Read More <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=400&h=250&fit=crop" 
+                             alt="Library Events">
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-badge">Events</span>
+                        <h4 class="blog-title">Upcoming Library Events This Month</h4>
+                        <p class="blog-excerpt">Join our community events, workshops, and reading programs happening this month.</p>
+                        <a href="/Home/Blogs" class="blog-link">
+                            Read More <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400&h=250&fit=crop" 
+                             alt="Book Reviews">
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-badge">Reviews</span>
+                        <h4 class="blog-title">Top 5 Must-Read Books This Year</h4>
+                        <p class="blog-excerpt">Our librarians recommend these amazing reads that you shouldn't miss this year.</p>
+                        <a href="/Home/Blogs" class="blog-link">
+                            Read More <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-5" data-aos="fade-up">
+            <a href="/Home/Blogs" class="btn btn-outline-dark px-4 py-2">
+                View All Posts <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section" id="contact">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <div class="section-badge">Contact</div>
+            <h2 class="section-title">Get in Touch</h2>
+            <p class="section-subtitle">Have questions? We'd love to hear from you.</p>
+        </div>
+        
+        <div class="row g-5">
+            <div class="col-lg-5" data-aos="fade-right">
+                <div class="d-flex flex-column gap-3 mb-4">
+                    <div class="contact-info-card">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="contact-icon">
+                                <i class="bi bi-geo-alt"></i>
+                            </div>
+                            <div>
+                                <div class="contact-label">Address</div>
+                                <div class="contact-value">Calauan Public Library, Poblacion, Laguna 4012</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="contact-icon">
+                                <i class="bi bi-envelope"></i>
+                            </div>
+                            <div>
+                                <div class="contact-label">Email</div>
+                                <div class="contact-value">info@calauanbooknet.com</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="contact-icon">
+                                <i class="bi bi-telephone"></i>
+                            </div>
+                            <div>
+                                <div class="contact-label">Phone</div>
+                                <div class="contact-value">(049) 123-4567</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="contact-icon">
+                                <i class="bi bi-clock"></i>
+                            </div>
+                            <div>
+                                <div class="contact-label">Working Hours</div>
+                                <div class="contact-value">Monday - Friday: 8AM - 5PM</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-7" data-aos="fade-left">
+                <div class="contact-form-card">
+                    <h4 style="font-weight: 700; margin-bottom: 24px; font-size: 20px;">Send us a Message</h4>
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-control" placeholder="Juan Dela Cruz">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-control" placeholder="juan@email.com">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Subject</label>
+                                <input type="text" class="form-control" placeholder="How can we help?">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Message</label>
+                                <textarea class="form-control" rows="5" placeholder="Your message here..."></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-dark btn-lg px-5">
+                                    <i class="bi bi-send me-2"></i>Send Message
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="newsletter-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                <h3 class="newsletter-title">Stay Updated</h3>
+                <p class="newsletter-subtitle mb-0">Get the latest updates on new books and library events.</p>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left">
+                <form class="newsletter-form d-flex gap-2">
+                    <input type="email" class="form-control" placeholder="Enter your email address">
+                    <button type="submit" class="btn btn-white">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

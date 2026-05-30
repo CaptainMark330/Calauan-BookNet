@@ -1,0 +1,109 @@
+@model NavbarProfileViewModel
+
+<div class="navbar-profile">
+    <button class="navbar-profile-trigger" data-bs-toggle="dropdown" aria-expanded="false">
+        <div class="profile-avatar-wrapper">
+            @if (!string.IsNullOrEmpty(Model.ProfilePicture))
+            {
+                <img src="@Model.ProfilePicture" 
+                     alt="@Model.FullName" 
+                     class="profile-avatar-img"
+                     onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'profile-avatar-placeholder\'>@Model.FullName?.Substring(0, 1).ToUpper()</div>'" />
+            }
+            else
+            {
+                <div class="profile-avatar-placeholder">
+                    @Model.FullName?.Substring(0, 1).ToUpper()
+                </div>
+            }
+            <span class="online-indicator"></span>
+        </div>
+        <div class="profile-info d-none d-md-flex">
+            <span class="profile-name">@Model.FullName</span>
+            <span class="profile-role">@Model.Role</span>
+        </div>
+        <i class="bi bi-chevron-down dropdown-arrow"></i>
+    </button>
+
+    <div class="dropdown-menu dropdown-menu-end profile-dropdown">
+        <!-- User Info Header -->
+        <div class="dropdown-header-section">
+            <div class="dropdown-avatar">
+                @if (!string.IsNullOrEmpty(Model.ProfilePicture))
+                {
+                    <img src="@Model.ProfilePicture" alt="@Model.FullName" class="dropdown-avatar-img" />
+                }
+                else
+                {
+                    <div class="dropdown-avatar-placeholder">
+                        @Model.FullName?.Substring(0, 1).ToUpper()
+                    </div>
+                }
+            </div>
+            <div class="dropdown-user-info">
+                <p class="dropdown-user-name">@Model.FullName</p>
+                <p class="dropdown-user-email">@Model.Email</p>
+            </div>
+        </div>
+
+        <div class="dropdown-divider"></div>
+
+        <!-- Menu Items -->
+        <a href="/Profile" class="dropdown-item">
+            <div class="dropdown-item-icon">
+                <i class="bi bi-person"></i>
+            </div>
+            <div class="dropdown-item-content">
+                <span class="dropdown-item-title">My Profile</span>
+                <span class="dropdown-item-desc">View and edit your profile</span>
+            </div>
+        </a>
+
+        <a href="/Profile/ChangePassword" class="dropdown-item">
+            <div class="dropdown-item-icon">
+                <i class="bi bi-key"></i>
+            </div>
+            <div class="dropdown-item-content">
+                <span class="dropdown-item-title">Security</span>
+                <span class="dropdown-item-desc">Change password & settings</span>
+            </div>
+        </a>
+
+        <a href="/Profile/BorrowingHistory" class="dropdown-item">
+            <div class="dropdown-item-icon">
+                <i class="bi bi-clock-history"></i>
+            </div>
+            <div class="dropdown-item-content">
+                <span class="dropdown-item-title">History</span>
+                <span class="dropdown-item-desc">View borrowing history</span>
+            </div>
+        </a>
+
+        @if (Model.Role == "Administrator")
+        {
+            <a href="/Home/Dashboard" class="dropdown-item">
+                <div class="dropdown-item-icon">
+                    <i class="bi bi-speedometer2"></i>
+                </div>
+                <div class="dropdown-item-content">
+                    <span class="dropdown-item-title">Dashboard</span>
+                    <span class="dropdown-item-desc">Analytics & reports</span>
+                </div>
+            </a>
+        }
+
+        <div class="dropdown-divider"></div>
+
+        <form asp-controller="Account" asp-action="Logout" method="post" class="logout-form">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="dropdown-item logout-item">
+                <div class="dropdown-item-icon">
+                    <i class="bi bi-box-arrow-right"></i>
+                </div>
+                <div class="dropdown-item-content">
+                    <span class="dropdown-item-title">Sign Out</span>
+                </div>
+            </button>
+        </form>
+    </div>
+</div>

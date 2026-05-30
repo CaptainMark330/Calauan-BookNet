@@ -1,0 +1,120 @@
+@{
+    ViewData["Title"] = "Contact Us";
+    Layout = "_LandingLayout";
+}
+
+<section class="py-5 mt-5">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="badge bg-primary-subtle text-primary mb-3 px-3 py-2 rounded-pill">Contact</span>
+            <h1 class="display-4 fw-bold mb-3">Get in Touch</h1>
+            <p class="lead text-muted">We'd love to hear from you</p>
+        </div>
+
+        <div class="row g-5">
+            <div class="col-lg-4" data-aos="fade-right">
+                <div class="d-flex flex-column gap-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="bg-primary-subtle rounded-circle p-3">
+                                    <i class="bi bi-geo-alt fs-4 text-primary"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-2">Visit Us</h5>
+                                    <p class="text-muted mb-0">Calauan Public Library<br>Poblacion, Calauan<br>Laguna, Philippines 4012</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="bg-success-subtle rounded-circle p-3">
+                                    <i class="bi bi-envelope fs-4 text-success"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-2">Email Us</h5>
+                                    <p class="text-muted mb-0">info@calauanbooknet.com<br>support@calauanbooknet.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="bg-warning-subtle rounded-circle p-3">
+                                    <i class="bi bi-telephone fs-4 text-warning"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-2">Call Us</h5>
+                                    <p class="text-muted mb-0">(049) 123-4567<br>+63 912 345 6789</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="bg-info-subtle rounded-circle p-3">
+                                    <i class="bi bi-clock fs-4 text-info"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-2">Working Hours</h5>
+                                    <p class="text-muted mb-0">Monday - Friday: 8AM - 5PM<br>Saturday: 8AM - 12PM<br>Sunday: Closed</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8" data-aos="fade-left">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-5">
+                        <h3 class="fw-bold mb-4">Send us a Message</h3>
+                        <form>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Full Name</label>
+                                    <input type="text" class="form-control form-control-lg" placeholder="Juan Dela Cruz">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Email Address</label>
+                                    <input type="email" class="form-control form-control-lg" placeholder="juan@email.com">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Subject</label>
+                                    <input type="text" class="form-control form-control-lg" placeholder="How can we help?">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Message</label>
+                                    <textarea class="form-control" rows="6" placeholder="Your message here..."></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary btn-lg px-5">
+                                        <i class="bi bi-send me-2"></i>Send Message
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Map -->
+                <div class="mt-4 rounded-4 overflow-hidden shadow-sm">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3869.7890596013374!2d121.315!3d14.15!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTTCsDA5JzAwLjAiTiAxMjHCsDE4JzU0LjAiRQ!5e0!3m2!1sen!2sph!4v1234567890" 
+                            width="100%" 
+                            height="300" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,135 @@
+@model Book
+@{
+    ViewData["Title"] = "Book Details";
+}
+
+<div class="mb-4">
+    <a href="/Books" class="text-decoration-none" style="color: #737373; font-size: 14px;">
+        <i class="bi bi-arrow-left me-1"></i> Back to Books
+    </a>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible" role="alert">
+        <i class="bi bi-check-circle me-2"></i>@TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible" role="alert">
+        <i class="bi bi-exclamation-circle me-2"></i>@TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row g-4">
+    <!-- Book Cover & Basic Info -->
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="book-cover-detail" style="height: 300px; background: #f5f5f5; display: flex; align-items: center; justify-content: center; border-radius: 12px 12px 0 0;">
+                @if (!string.IsNullOrEmpty(Model.CoverImageUrl))
+                {
+                    <img src="@Model.CoverImageUrl" alt="@Model.Title" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;">
+                }
+                else
+                {
+                    <div style="text-align: center; color: #a3a3a3;">
+                        <i class="bi bi-book" style="font-size: 64px; display: block; margin-bottom: 8px;"></i>
+                        <span style="font-size: 14px;">No Cover Available</span>
+                    </div>
+                }
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    @if (Model.IsAvailable)
+                    {
+                        <span class="badge badge-success" style="font-size: 13px; padding: 8px 16px;">
+                            <i class="bi bi-check-circle me-1"></i> Available
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge badge-danger" style="font-size: 13px; padding: 8px 16px;">
+                            <i class="bi bi-x-circle me-1"></i> Unavailable
+                        </span>
+                    }
+                    <span style="color: #737373; font-size: 14px;">
+                        @Model.AvailableCopies of @Model.TotalCopies copies
+                    </span>
+                </div>
+
+                @if (User.Identity.IsAuthenticated && Model.IsAvailable)
+                {
+                    <form asp-controller="Borrow" asp-action="Borrow" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="bookId" value="@Model.Id" />
+                        <button type="submit" class="btn btn-dark w-100" style="padding: 12px;">
+                            <i class="bi bi-bookmark-plus me-2"></i>Borrow This Book
+                        </button>
+                    </form>
+                    <p style="font-size: 12px; color: #a3a3a3; text-align: center; margin-top: 8px;">
+                        <i class="bi bi-info-circle me-1"></i> Due in 14 days from borrowing
+                    </p>
+                }
+                else if (!User.Identity.IsAuthenticated)
+                {
+                    <a href="/Account/Login" class="btn btn-outline-dark w-100" style="padding: 12px;">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Login to Borrow
+                    </a>
+                }
+                else
+                {
+                    <button class="btn btn-outline-dark w-100" style="padding: 12px;" disabled>
+                        <i class="bi bi-clock me-2"></i>Currently Unavailable
+                    </button>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Book Details -->
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body" style="padding: 32px;">
+                <h2 style="font-size: 28px; font-weight: 700; margin-bottom: 4px;">@Model.Title</h2>
+                <p style="font-size: 16px; color: #737373; margin-bottom: 24px;">by @Model.Author</p>
+                
+                <div style="background: #fafafa; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div style="margin-bottom: 16px;">
+                                <small style="color: #a3a3a3; display: block; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; font-size: 11px;">ISBN</small>
+                                <span style="font-weight: 500;">@Model.ISBN</span>
+                            </div>
+                            <div style="margin-bottom: 16px;">
+                                <small style="color: #a3a3a3; display: block; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; font-size: 11px;">Category</small>
+                                <span class="badge-category">@Model.Category?.Name</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div style="margin-bottom: 16px;">
+                                <small style="color: #a3a3a3; display: block; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; font-size: 11px;">Publisher</small>
+                                <span style="font-weight: 500;">@Model.Publisher</span>
+                            </div>
+                            <div style="margin-bottom: 16px;">
+                                <small style="color: #a3a3a3; display: block; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; font-size: 11px;">Publication Year</small>
+                                <span style="font-weight: 500;">@Model.PublicationYear</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.Description))
+                {
+                    <div>
+                        <h5 style="font-weight: 600; margin-bottom: 12px;">Description</h5>
+                        <p style="color: #525252; line-height: 1.8;">@Model.Description</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

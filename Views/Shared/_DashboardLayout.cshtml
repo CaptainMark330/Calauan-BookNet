@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Calauan BookNet</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="~/css/site.css" rel="stylesheet" asp-append-version="true" />
+    <link href="~/css/dashboard.css" rel="stylesheet" asp-append-version="true" />
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Overlay for Mobile -->
+        <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="/" class="sidebar-brand">
+                    <div class="brand-icon">
+                        <i class="bi bi-book"></i>
+                    </div>
+                    <span class="brand-text">BookNet</span>
+                </a>
+            </div>
+
+            <div class="sidebar-user">
+                <div class="user-avatar">
+                    @User.Identity?.Name?.Substring(0, 1).ToUpper()
+                </div>
+                <div class="user-info">
+                    <div class="user-name">@User.Identity?.Name</div>
+                    <div class="user-role">@(User.IsInRole("Admin") ? "Administrator" : "Member")</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">MAIN MENU</div>
+
+                    <a href="/" class="nav-item @(Context.Request.Path == "/" ? "active" : "")">
+                        <i class="bi bi-house"></i>
+                        <span>Home</span>
+                    </a>
+
+                    <a href="/Home/Dashboard"
+                       class="nav-item @(Context.Request.Path == "/Home/Dashboard" ? "active" : "")">
+                        <i class="bi bi-grid"></i>
+                        <span>Dashboard</span>
+                    </a>
+
+                    <a href="/Books"
+                       class="nav-item @(Context.Request.Path.StartsWithSegments("/Books") ? "active" : "")">
+                        <i class="bi bi-book"></i>
+                        <span>Books</span>
+                    </a>
+
+                    <a href="/Borrow/MyBorrows"
+                       class="nav-item @(Context.Request.Path.StartsWithSegments("/Borrow") ? "active" : "")">
+                        <i class="bi bi-journal-bookmark"></i>
+                        <span>My Borrows</span>
+                    </a>
+
+                    <a href="/Messages"
+                       class="nav-item @(Context.Request.Path.StartsWithSegments("/Messages") ? "active" : "")">
+                        <i class="bi bi-chat-dots"></i>
+                        <span>Messages</span>
+                        @await Component.InvokeAsync("UnreadMessagesBadge")
+                    </a>
+                </div>
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <div class="nav-section">
+                        <div class="nav-section-title">ADMINISTRATION</div>
+
+                        <a href="/Categories"
+                           class="nav-item @(Context.Request.Path.StartsWithSegments("/Categories") ? "active" : "")">
+                            <i class="bi bi-folder"></i>
+                            <span>Categories</span>
+                        </a>
+
+                        <a href="/Admin/Users"
+                           class="nav-item @(Context.Request.Path.StartsWithSegments("/Admin/Users") ? "active" : "")">
+                            <i class="bi bi-people"></i>
+                            <span>Users</span>
+                        </a>
+
+                        <a href="/Admin/Reports"
+                           class="nav-item @(Context.Request.Path.StartsWithSegments("/Admin/Reports") ? "active" : "")">
+                            <i class="bi bi-bar-chart"></i>
+                            <span>Reports</span>
+                        </a>
+                    </div>
+                }
+
+                <div class="nav-section">
+                    <div class="nav-section-title">ACCOUNT</div>
+
+                    <a href="/Profile"
+                       class="nav-item @(Context.Request.Path.StartsWithSegments("/Profile") ? "active" : "")">
+                        <i class="bi bi-person"></i>
+                        <span>Profile</span>
+                    </a>
+
+                    <a href="/Profile/ChangePassword"
+                       class="nav-item @(Context.Request.Path == "/Profile/ChangePassword" ? "active" : "")">
+                        <i class="bi bi-key"></i>
+                        <span>Change Password</span>
+                    </a>
+
+                    <form asp-controller="Account" asp-action="Logout" method="post" class="nav-item-logout">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="nav-item w-100">
+                            <i class="bi bi-box-arrow-right"></i>
+                            <span>Logout</span>
+                        </button>
+                    </form>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="btn btn-icon" onclick="toggleSidebar()">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <div class="page-title">
+                        <h1>@ViewData["Title"]</h1>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <!-- Notification Button -->
+                    <button class="btn btn-icon position-relative" title="Notifications">
+                        <i class="bi bi-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+
+                    <!-- Profile Dropdown (ViewComponent) -->
+                    @await Component.InvokeAsync("NavbarProfile")
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="content-area">
+                @RenderBody()
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/dashboard.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+
+</html>

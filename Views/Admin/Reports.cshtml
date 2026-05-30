@@ -1,0 +1,152 @@
+@{
+    ViewData["Title"] = "Reports";
+}
+
+<div class="mb-4">
+    <h2 style="font-size: 24px; font-weight: 700; color: #171717; margin-bottom: 4px;">Reports & Analytics</h2>
+    <p style="color: #737373; font-size: 14px;">Library statistics at a glance</p>
+</div>
+
+<!-- Stats Cards -->
+<div class="row g-4 mb-4">
+    <div class="col-xl-2 col-md-4 col-6">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-book"></i></div>
+            <div class="stat-value">@ViewBag.TotalBooks</div>
+            <div class="stat-label">Total Books</div>
+        </div>
+    </div>
+    <div class="col-xl-2 col-md-4 col-6">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-people"></i></div>
+            <div class="stat-value">@ViewBag.TotalUsers</div>
+            <div class="stat-label">Users</div>
+        </div>
+    </div>
+    <div class="col-xl-2 col-md-4 col-6">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-arrow-repeat"></i></div>
+            <div class="stat-value">@ViewBag.TotalBorrows</div>
+            <div class="stat-label">Total Borrows</div>
+        </div>
+    </div>
+    <div class="col-xl-2 col-md-4 col-6">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-hourglass-split"></i></div>
+            <div class="stat-value">@ViewBag.ActiveBorrows</div>
+            <div class="stat-label">Active</div>
+        </div>
+    </div>
+    <div class="col-xl-2 col-md-4 col-6">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-exclamation-triangle"></i></div>
+            <div class="stat-value">@ViewBag.OverdueBorrows</div>
+            <div class="stat-label">Overdue</div>
+        </div>
+    </div>
+    <div class="col-xl-2 col-md-4 col-6">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-check-circle"></i></div>
+            <div class="stat-value">@ViewBag.AvailableBooks</div>
+            <div class="stat-label">Available</div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header"><h5 class="mb-0"><i class="bi bi-pie-chart me-2"></i>Books by Category</h5></div>
+            <div class="card-body"><canvas id="categoryChart" height="300"></canvas></div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header"><h5 class="mb-0"><i class="bi bi-graph-up me-2"></i>Monthly Borrows (6M)</h5></div>
+            <div class="card-body"><canvas id="monthlyChart" height="300"></canvas></div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header"><h5 class="mb-0"><i class="bi bi-trophy me-2"></i>Top Borrowers</h5></div>
+            <div class="card-body"><canvas id="borrowersChart" height="250"></canvas></div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header"><h5 class="mb-0"><i class="bi bi-star me-2"></i>Popular Books</h5></div>
+            <div class="card-body"><canvas id="popularChart" height="250"></canvas></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Books by Category - Doughnut
+        new Chart(document.getElementById('categoryChart'), {
+            type: 'doughnut',
+            data: {
+                labels: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.CategoryLabels ?? new string[]{})),
+                datasets: [{
+                    data: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.CategoryCounts ?? new int[]{})),
+                    backgroundColor: ['#3B82F6','#10B981','#F59E0B','#EF4444','#8B5CF6','#EC4899','#06B6D4'],
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, cutout: '60%', plugins: { legend: { position: 'right' } } }
+        });
+
+        // Monthly Borrows - Line
+        new Chart(document.getElementById('monthlyChart'), {
+            type: 'line',
+            data: {
+                labels: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.MonthlyLabels ?? new string[]{})),
+                datasets: [{
+                    label: 'Borrows',
+                    data: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.MonthlyCounts ?? new int[]{})),
+                    borderColor: '#171717',
+                    backgroundColor: 'rgba(23,23,23,0.05)',
+                    fill: true,
+                    tension: 0.3,
+                    pointRadius: 4,
+                    pointBackgroundColor: '#171717'
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: '#f5f5f5' } }, x: { grid: { display: false } } } }
+        });
+
+        // Top Borrowers - Horizontal Bar
+        new Chart(document.getElementById('borrowersChart'), {
+            type: 'bar',
+            data: {
+                labels: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.TopBorrowerNames ?? new string[]{})),
+                datasets: [{
+                    data: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.TopBorrowerCounts ?? new int[]{})),
+                    backgroundColor: '#3B82F6',
+                    borderRadius: 6
+                }]
+            },
+            options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, grid: { color: '#f5f5f5' } }, y: { grid: { display: false } } } }
+        });
+
+        // Popular Books - Horizontal Bar
+        new Chart(document.getElementById('popularChart'), {
+            type: 'bar',
+            data: {
+                labels: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.PopularBookTitles ?? new string[]{})),
+                datasets: [{
+                    data: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.PopularBookCounts ?? new int[]{})),
+                    backgroundColor: '#10B981',
+                    borderRadius: 6
+                }]
+            },
+            options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, grid: { color: '#f5f5f5' } }, y: { grid: { display: false } } } }
+        });
+    </script>
+}

@@ -1,0 +1,86 @@
+@model IEnumerable<BorrowRecord>
+@{
+    ViewData["Title"] = "Borrowing History";
+}
+
+<div class="mb-4">
+    <a href="/Profile" class="text-decoration-none" style="color: #737373; font-size: 14px;">
+        <i class="bi bi-arrow-left me-1"></i> Back to Profile
+    </a>
+    <h2 style="font-size: 24px; font-weight: 700; color: #171717; margin-top: 12px;">Borrowing History</h2>
+    <p style="color: #737373; font-size: 14px;">Complete history of your borrowed books</p>
+</div>
+
+@if (Model.Any())
+{
+    <div class="card">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table mb-0">
+                    <thead>
+                        <tr>
+                            <th>Book Title</th>
+                            <th>Category</th>
+                            <th>Borrow Date</th>
+                            <th>Due Date</th>
+                            <th>Return Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var record in Model)
+                        {
+                            var isOverdue = record.ReturnDate == null && record.DueDate < DateTime.UtcNow;
+                            <tr>
+                                <td>
+                                    <span style="font-weight: 500;">@record.Book?.Title</span>
+                                    <br />
+                                    <small style="color: #a3a3a3;">by @record.Book?.Author</small>
+                                </td>
+                                <td>
+                                    <span class="badge-category">@record.Book?.Category?.Name</span>
+                                </td>
+                                <td>@record.BorrowDate.ToString("MMM dd, yyyy")</td>
+                                <td>
+                                    <span style="color: @(isOverdue ? "#EF4444" : "#171717");">
+                                        @record.DueDate.ToString("MMM dd, yyyy")
+                                    </span>
+                                </td>
+                                <td>
+                                    @(record.ReturnDate?.ToString("MMM dd, yyyy") ?? "-")
+                                </td>
+                                <td>
+                                    @if (record.Status == "Returned")
+                                    {
+                                        <span class="badge badge-success">Returned</span>
+                                    }
+                                    else if (isOverdue)
+                                    {
+                                        <span class="badge badge-danger">Overdue</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-warning">Borrowed</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="card">
+        <div class="card-body text-center" style="padding: 60px 20px;">
+            <i class="bi bi-clock-history" style="font-size: 48px; color: #d4d4d4; display: block; margin-bottom: 16px;"></i>
+            <h5 style="color: #525252;">No Borrowing History</h5>
+            <p style="color: #a3a3a3;">You haven't borrowed any books yet.</p>
+            <a href="/Books" class="btn btn-dark mt-3">
+                <i class="bi bi-book me-2"></i>Browse Books
+            </a>
+        </div>
+    </div>
+}

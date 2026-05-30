@@ -1,0 +1,95 @@
+@model List<ApplicationUser>
+@{
+    ViewData["Title"] = "Messages";
+}
+
+<div class="mb-4">
+    <h2 style="font-size:24px;font-weight:700;">Messages</h2>
+    <p class="text-muted">Your conversations</p>
+</div>
+
+<!-- Search Box -->
+<div class="mb-4">
+    <div class="input-group">
+        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+        <input type="text" id="searchUserInput" class="form-control" placeholder="Search by name or email..." autocomplete="off">
+    </div>
+    <div id="searchResults" class="list-group mt-2" style="display:none;"></div>
+</div>
+
+<!-- Existing Contacts (shown when not searching) -->
+<div id="contactsList">
+    <h6 class="text-uppercase text-muted fw-bold mb-3">Your Conversations</h6>
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">No conversations yet. Search for a user to start chatting.</div>
+    }
+    else
+    {
+        <div class="list-group">
+            @foreach (var contact in Model)
+            {
+                <a href="/Messages/Chat/@contact.Id" class="list-group-item list-group-item-action d-flex align-items-center gap-3">
+                    <div class="user-avatar-sm">@contact.FirstName?.Substring(0,1)@contact.LastName?.Substring(0,1)</div>
+                    <div>
+                        <strong>@contact.FirstName @contact.LastName</strong>
+                        <p class="mb-0 text-muted small">@contact.Email</p>
+                    </div>
+                </a>
+            }
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        const searchInput = document.getElementById('searchUserInput');
+        const searchResults = document.getElementById('searchResults');
+        const contactsList = document.getElementById('contactsList');
+        let debounceTimer;
+
+        searchInput.addEventListener('input', function() {
+            clearTimeout(debounceTimer);
+            const term = this.value.trim();
+            if (term.length < 2) {
+                searchResults.style.display = 'none';
+                contactsList.style.display = 'block';
+                return;
+            }
+            debounceTimer = setTimeout(() => {
+                fetch(`/Messages/Search?term=${encodeURIComponent(term)}`)
+                    .then(res => res.json())
+                    .then(users => {
+                        contactsList.style.display = 'none';
+                        if (users.length === 0) {
+                            searchResults.innerHTML = '<div class="list-group-item text-muted">No users found</div>';
+                            searchResults.style.display = 'block';
+                            return;
+                        }
+                        let html = '';
+                        users.forEach(user => {
+                            html += `
+                                <a href="/Messages/Chat/${user.id}" class="list-group-item list-group-item-action d-flex align-items-center gap-3">
+                                    <div class="user-avatar-sm">${user.name.charAt(0)}</div>
+                                    <div>
+                                        <strong>${user.name}</strong>
+                                        <p class="mb-0 text-muted small">${user.email}</p>
+                                    </div>
+                                </a>
+                            `;
+                        });
+                        searchResults.innerHTML = html;
+                        searchResults.style.display = 'block';
+                    });
+            }, 300);
+        });
+
+        // Hide search results when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                searchResults.style.display = 'none';
+                contactsList.style.display = 'block';
+            }
+        });
+    </script>
+}

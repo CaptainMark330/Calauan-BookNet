@@ -1,0 +1,391 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "_DashboardLayout";
+}
+
+<div class="mb-4">
+    <h2 style="font-size: 24px; font-weight: 700; color: #171717; margin-bottom: 4px;">
+        Welcome back, @User.Identity?.Name!
+    </h2>
+    <p style="color: #737373; font-size: 14px;">Here's your library overview</p>
+</div>
+
+<!-- Stats Cards -->
+<div class="row g-4 mb-4">
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card stat-card-books">
+            <div class="stat-icon"><i class="bi bi-book"></i></div>
+            <div class="stat-value">@ViewBag.TotalBooks</div>
+            <div class="stat-label">Total Books</div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card stat-card-available">
+            <div class="stat-icon"><i class="bi bi-check-circle"></i></div>
+            <div class="stat-value">@ViewBag.AvailableBooks</div>
+            <div class="stat-label">Available</div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card stat-card-active">
+            <div class="stat-icon"><i class="bi bi-arrow-repeat"></i></div>
+            <div class="stat-value">@ViewBag.ActiveBorrowsCount</div>
+            <div class="stat-label">Active Borrows</div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card stat-card-overdue">
+            <div class="stat-icon"><i class="bi bi-exclamation-triangle"></i></div>
+            <div class="stat-value">@ViewBag.OverdueCount</div>
+            <div class="stat-label">Overdue</div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="row g-4 mb-4">
+    @if (User.IsInRole("Admin"))
+    {
+        <!-- Borrowing Status Chart -->
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="bi bi-pie-chart me-2"></i>Borrowing Status Overview
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div style="height: 300px;">
+                        <canvas id="borrowStatusChart"></canvas>
+                    </div>
+                    <div class="d-flex justify-content-center gap-4 mt-3">
+                        <div class="d-flex align-items-center gap-2">
+                            <div style="width: 12px; height: 12px; background: #10B981; border-radius: 50%;"></div>
+                            <span style="font-size: 13px;">Active (@ViewBag.ActiveBorrowsCount)</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <div style="width: 12px; height: 12px; background: #F59E0B; border-radius: 50%;"></div>
+                            <span style="font-size: 13px;">Overdue (@ViewBag.OverdueCount)</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <div style="width: 12px; height: 12px; background: #6B7280; border-radius: 50%;"></div>
+                            <span style="font-size: 13px;">Returned (@ViewBag.ReturnedCount)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Books by Category Chart -->
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="bi bi-diagram-3 me-2"></i>Books by Category
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div style="height: 300px;">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- User's Borrowing Status -->
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="bi bi-pie-chart me-2"></i>My Borrowing Status
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div style="height: 300px;">
+                        <canvas id="userBorrowChart"></canvas>
+                    </div>
+                    <div class="d-flex justify-content-center gap-4 mt-3">
+                        <div class="d-flex align-items-center gap-2">
+                            <div style="width: 12px; height: 12px; background: #10B981; border-radius: 50%;"></div>
+                            <span style="font-size: 13px;">Active (@ViewBag.MyActiveBorrows)</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <div style="width: 12px; height: 12px; background: #EF4444; border-radius: 50%;"></div>
+                            <span style="font-size: 13px;">Overdue (@ViewBag.MyOverdue)</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <div style="width: 12px; height: 12px; background: #6B7280; border-radius: 50%;"></div>
+                            <span style="font-size: 13px;">Returned (@ViewBag.MyReturned)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Stats Summary -->
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="bi bi-bar-chart me-2"></i>My Reading Summary
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div style="height: 300px;">
+                        <canvas id="userSummaryChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Quick Actions -->
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title mb-3">Quick Actions</h5>
+        <div class="d-flex gap-2 flex-wrap">
+            <a href="/Books" class="btn btn-outline-dark">
+                <i class="bi bi-book me-2"></i>Browse Books
+            </a>
+            <a href="/Borrow/MyBorrows" class="btn btn-outline-dark">
+                <i class="bi bi-journal-bookmark me-2"></i>My Borrows
+            </a>
+            @if (User.IsInRole("Admin"))
+            {
+                <a href="/Books/Create" class="btn btn-dark">
+                    <i class="bi bi-plus-circle me-2"></i>Add New Book
+                </a>
+                <a href="/Categories" class="btn btn-outline-dark">
+                    <i class="bi bi-folder me-2"></i>Manage Categories
+                </a>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Recent Books Table -->
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="card-title mb-0">Recent Books</h5>
+        <a href="/Books" class="btn btn-sm btn-outline-dark">View All</a>
+    </div>
+    <div class="card-body">
+        @if (ViewBag.RecentBooks != null)
+        {
+            var recentBooks = (List<Book>)ViewBag.RecentBooks;
+            @if (recentBooks.Count > 0)
+            {
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Author</th>
+                                <th>Category</th>
+                                <th>Copies</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var book in recentBooks)
+                            {
+                                <tr>
+                                    <td style="font-weight: 500;">@book.Title</td>
+                                    <td>@book.Author</td>
+                                    <td><span class="badge-category">@book.Category?.Name</span></td>
+                                    <td>@book.AvailableCopies/@book.TotalCopies</td>
+                                    <td>
+                                        @if (book.IsAvailable)
+                                        {
+                                            <span class="badge badge-success">Available</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-danger">Unavailable</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div style="text-align: center; padding: 40px; color: #a3a3a3;">
+                    <i class="bi bi-book" style="font-size: 48px; display: block; margin-bottom: 12px;"></i>
+                    <p>No books added yet.</p>
+                </div>
+            }
+        }
+        else
+        {
+            <div style="text-align: center; padding: 40px; color: #a3a3a3;">
+                <i class="bi bi-book" style="font-size: 48px; display: block; margin-bottom: 12px;"></i>
+                <p>No books added yet.</p>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            @if (User.IsInRole("Admin"))
+            {
+                // ========== ADMIN CHARTS ==========
+                <text>
+                // Borrowing Status Doughnut Chart
+                var borrowCtx = document.getElementById('borrowStatusChart').getContext('2d');
+                new Chart(borrowCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Active', 'Overdue', 'Returned'],
+                        datasets: [{
+                            data: [
+                                parseInt('@ViewBag.ActiveBorrowsCount'), 
+                                parseInt('@ViewBag.OverdueCount'), 
+                                parseInt('@ViewBag.ReturnedCount')
+                            ],
+                            backgroundColor: ['#10B981', '#F59E0B', '#6B7280'],
+                            borderColor: '#ffffff',
+                            borderWidth: 3,
+                            hoverBorderWidth: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '65%',
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        }
+                    }
+                });
+
+                // Books by Category Doughnut Chart
+                var categoryCtx = document.getElementById('categoryChart').getContext('2d');
+                new Chart(categoryCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.CategoryLabels ?? new string[] { })),
+                        datasets: [{
+                            data: @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.CategoryData ?? new int[] { })),
+                            backgroundColor: [
+                                '#3B82F6', '#10B981', '#F59E0B', '#EF4444', 
+                                '#8B5CF6', '#EC4899', '#06B6D4', '#84CC16'
+                            ],
+                            borderColor: '#ffffff',
+                            borderWidth: 3,
+                            hoverBorderWidth: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '65%',
+                        plugins: {
+                            legend: {
+                                position: 'right',
+                                labels: {
+                                    padding: 15,
+                                    usePointStyle: true,
+                                    pointStyleWidth: 10
+                                }
+                            }
+                        }
+                    }
+                });
+                </text>
+            }
+            else
+            {
+                // ========== USER CHARTS ==========
+                <text>
+                // User Borrowing Status Doughnut Chart
+                var userCtx = document.getElementById('userBorrowChart').getContext('2d');
+                new Chart(userCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Active', 'Overdue', 'Returned'],
+                        datasets: [{
+                            data: [
+                                parseInt('@ViewBag.MyActiveBorrows'), 
+                                parseInt('@ViewBag.MyOverdue'), 
+                                parseInt('@ViewBag.MyReturned')
+                            ],
+                            backgroundColor: ['#10B981', '#EF4444', '#6B7280'],
+                            borderColor: '#ffffff',
+                            borderWidth: 3,
+                            hoverBorderWidth: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '65%',
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        }
+                    }
+                });
+
+                // User Reading Summary Bar Chart
+                var summaryCtx = document.getElementById('userSummaryChart').getContext('2d');
+                new Chart(summaryCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Total Borrowed', 'Active', 'Returned', 'Overdue'],
+                        datasets: [{
+                            data: [
+                                parseInt('@ViewBag.MyTotalBorrows'), 
+                                parseInt('@ViewBag.MyActiveBorrows'), 
+                                parseInt('@ViewBag.MyReturned'), 
+                                parseInt('@ViewBag.MyOverdue')
+                            ],
+                            backgroundColor: ['#3B82F6', '#10B981', '#6B7280', '#EF4444'],
+                            borderRadius: 8,
+                            borderSkipped: false
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    stepSize: 1
+                                },
+                                grid: {
+                                    display: true,
+                                    color: '#f5f5f5'
+                                }
+                            },
+                            x: {
+                                grid: {
+                                    display: false
+                                }
+                            }
+                        }
+                    }
+                });
+                </text>
+            }
+        });
+    </script>
+}
